@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Selected Products" icon-name="utility:cart">
+        <template if:true={hasSelectedProducts}>
+            <div class="selectedWrap">
+                <template for:each={selection} for:item="sp">
+                    <div key={sp.Id} class="selectedItem">
+                        <div class="selectedName">{sp.Name}</div>
+
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            name={sp.Id}
+                            alternative-text="Remove"
+                            title="Remove"
+                            onclick={removeProd}
+                        ></lightning-button-icon>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={hasSelectedProducts}>
+            <div class="emptyState">
+                Added products will appear here.
+            </div>
+        </template>
+    </lightning-card>
+</template>

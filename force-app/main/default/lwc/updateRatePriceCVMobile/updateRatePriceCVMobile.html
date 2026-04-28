@@ -1,0 +1,296 @@
+<template>
+    <template if:true={loaded}>
+        <template if:false={updateMulti}>
+            <lightning-card title="Rates and Pricing">
+                <div class="wrap">
+                    <!-- <div class="topControls">
+                        <lightning-input
+                            type="toggle"
+                            label="Direct Delivery"
+                            checked={isDropShip}
+                            onchange={handleDropShip}>
+                        </lightning-input>
+
+                        <div class="sprayGrid">
+                            <lightning-input
+                                type="number"
+                                label="Tank Size"
+                                value={tankSize}
+                                step="0.01"
+                                onchange={setTankSize}>
+                            </lightning-input>
+
+                            <lightning-input
+                                type="number"
+                                label="Spray Volume"
+                                value={spraySize}
+                                step="0.01"
+                                onchange={setVolume}>
+                            </lightning-input>
+
+                            <lightning-combobox
+                                label="Unit of Measure"
+                                value={sprayMeasure}
+                                options={measOptions}
+                                onchange={setUoM}>
+                            </lightning-combobox>
+                        </div>
+                    </div> -->
+
+                    <template if:true={addMore}>
+
+                        <c-update-add-product-c-v-mobile
+                            ondone={closeAdd}
+                            accid={accountId}
+                            apdate={appDate}
+                            onnewprod={listenNewProd}
+                            onhisprod={listenNewProd}>
+                        </c-update-add-product-c-v-mobile>
+                    </template>
+
+                    <template if:false={addMore}>
+                        <template if:true={hasProducts}>
+                            <div class="productList">
+                                <template for:each={prodlist} for:item="sp">
+                                    <article key={sp.keyId} class="productCard">
+                                        <div class="cardHeader">
+                                            <div>
+                                                <template if:true={sp.manCharge}>
+                                                    <lightning-input
+                                                        type="text"
+                                                        label="Custom Item Name"
+                                                        name={sp.Product2Id}
+                                                        value={sp.Note_Other__c}
+                                                        onchange={manName}>
+                                                    </lightning-input>
+                                                </template>
+
+                                                <template if:false={sp.manCharge}>
+                                                    <template if:true={sp.Product_SDS_Label__c}>
+                                                        <a href={sp.Product_SDS_Label__c} target="_blank" rel="noopener noreferrer">
+                                                            {sp.Product_Name__c}
+                                                        </a>
+                                                    </template>
+                                                    <template if:false={sp.Product_SDS_Label__c}>
+                                                        <span>{sp.Product_Name__c}</span>
+                                                    </template>
+                                                </template>
+                                            </div>
+
+                                            <lightning-button-menu
+                                                alternative-text="Show options"
+                                                icon-size="x-small"
+                                                name={sp.Product_Code__c}
+                                                onselect={handleOnselect}>
+                                                <lightning-menu-item value={sp.btnValue} label={sp.btnLabel}></lightning-menu-item>
+                                                <lightning-menu-item value="Delete" label="Remove"></lightning-menu-item>
+                                            </lightning-button-menu>
+                                        </div>
+
+                                        <div class="fieldGrid">
+                                            <template if:true={sp.manCharge}>
+                                                <lightning-input
+                                                    type="number"
+                                                    step="0.01"
+                                                    label="Package Size"
+                                                    name={sp.Product2Id}
+                                                    value={sp.Product_Size__c}
+                                                    onchange={manSize}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <lightning-input
+                                                type="number"
+                                                step="0.001"
+                                                label="Rate"
+                                                name={sp.Product_Code__c}
+                                                value={sp.Rate2__c}
+                                                onchange={newRate}>
+                                            </lightning-input>
+
+                                            <lightning-combobox
+                                                name={sp.Product2Id}
+                                                label="Application Unit"
+                                                value={sp.Unit_Area__c}
+                                                options={unitArea}
+                                                onchange={handleUnitArea}>
+                                            </lightning-combobox>
+
+                                            <template if:true={sp.isLowVol__c}>
+                                                <lightning-input
+                                                    type="number"
+                                                    step="0.001"
+                                                    label="Gallons per 1,000 sq ft"
+                                                    name={sp.Product2Id}
+                                                    value={sp.Spray_Vol_M__c}
+                                                    onchange={handleLowVol}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <lightning-input
+                                                type="number"
+                                                label="Unit Price"
+                                                name={sp.Product2Id}
+                                                value={sp.Unit_Price__c}
+                                                onchange={newPrice}
+                                                formatter="currency"
+                                                step="0.01"
+                                                read-only={sp.allowEdit}>
+                                            </lightning-input>
+
+                                            <lightning-input
+                                                type="number"
+                                                label="Units Required"
+                                                value={sp.Units_Required__c}
+                                                read-only>
+                                            </lightning-input>
+
+                                            <lightning-input
+                                                type="number"
+                                                label="Line Total"
+                                                value={sp.Total_Price__c}
+                                                formatter="currency"
+                                                read-only>
+                                            </lightning-input>
+
+                                            <lightning-input
+                                                type="number"
+                                                label="Cost Per M"
+                                                value={sp.Cost_per_M__c}
+                                                formatter="currency"
+                                                read-only>
+                                            </lightning-input>
+
+                                            <lightning-combobox
+                                                name={sp.Product2Id}
+                                                label="Product Note"
+                                                value={sp.Note__c}
+                                                options={noteOptions}
+                                                onchange={prodNote}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+
+                            <div class="summaryCard">
+                                <div class="summaryRow">
+                                    <span>Application Name</span>
+                                    <strong>{appName}</strong>
+                                </div>
+
+                                <div class="summaryRow">
+                                    <span>Application Date</span>
+                                    <strong>{appDate}</strong>
+                                </div>
+
+                                <div class="summaryRow">
+                                    <span>Area</span>
+                                    <strong>{areaName}</strong>
+                                </div>
+
+                                <div class="summaryRow">
+                                    <span>Application Total</span>
+                                    <strong>
+                                        <lightning-formatted-number
+                                            value={appTotalPrice}
+                                            format-style="currency"
+                                            currency-code="USD">
+                                        </lightning-formatted-number>
+                                    </strong>
+                                </div>
+
+                                <div class="summaryRow">
+                                    <span>Application Cost Per M</span>
+                                    <strong>
+                                        <lightning-formatted-number
+                                            value={totalCostPerM}
+                                            format-style="currency"
+                                            currency-code="USD">
+                                        </lightning-formatted-number>
+                                    </strong>
+                                </div>
+
+                                <template if:true={hasFertility}>
+                                    <div class="fertilitySection">
+                                        <div class="sectionTitle">Application NPK per 1,000</div>
+
+                                        <div class="npkGrid">
+                                            <div class="npkItem">
+                                                <span class="label">N</span>
+                                                <strong>{appTotalN}</strong>
+                                            </div>
+                                            <div class="npkItem">
+                                                <span class="label">P</span>
+                                                <strong>{appTotalP}</strong>
+                                            </div>
+                                            <div class="npkItem">
+                                                <span class="label">K</span>
+                                                <strong>{appTotalK}</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <lightning-textarea
+                                    label="Application Notes"
+                                    value={oppNote}
+                                    maxlength="255"
+                                    message-when-too-long="A maximum of 255 characters is allowed."
+                                    onchange={newAppNote}>
+                                </lightning-textarea>
+                            </div>
+                        </template>
+
+                        <template if:false={hasProducts}>
+                            <div class="emptyState">
+                                No products found for this application.
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </lightning-card>
+        </template>
+
+        <template if:true={updateMulti}>
+            <div class="updateAll">
+                <p class="slds-m-bottom_x-small">
+                    <b>Choose how broadly you want these changes applied.</b>
+                </p>
+
+                <ul class="slds-list_dotted slds-p-left_large">
+                    <li><b>This application only:</b> Save changes to this application.</li>
+                    <li><b>This and future scheduled applications:</b> Apply changes to upcoming related applications.</li>
+                </ul>
+
+                <lightning-radio-group
+                    name="radioGroup"
+                    label="Apply Changes To"
+                    options={radioOpts}
+                    value={radioSelection}
+                    required
+                    onchange={setBTN}
+                    type="radio">
+                </lightning-radio-group>
+
+                <div class="massUpdateActions">
+                    <lightning-button
+                        variant="brand"
+                        label="Continue"
+                        onclick={evalUpdates}>
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="neutral"
+                        label="Cancel"
+                        onclick={cancelEval}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+    </template>
+
+    <template if:false={loaded}>
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </template>
+</template>

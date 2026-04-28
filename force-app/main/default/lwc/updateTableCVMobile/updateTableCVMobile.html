@@ -1,0 +1,86 @@
+<template>
+    <template if:true={loaded}>
+        <div class="wrap">
+            <div class="headerCard">
+                <div class="headerRow">
+                    <div>
+                        <h2 class="pageTitle">Edit Application</h2>
+                        <p class="pageSubtitle">Review products, pricing, and notes for this application.</p>
+                    </div>
+                </div>
+
+                <div class="actionBar">
+                    <template if:true={showButton}>
+                        <lightning-button
+                            label="Add Product"
+                            variant="neutral"
+                            onclick={addProducts}>
+                        </lightning-button>
+
+                        <lightning-button
+                            label="Copy From Another Date"
+                            variant="neutral"
+                            onclick={copyApp}>
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+
+            <template if:true={showCopyDate}>
+                <div class="datePickerCard">
+                    <c-date-modal
+                        selectedareaid={areaId}
+                        areas={areaOptions}
+                        onclose={closeDatePicker}
+                        onsavedate={copyProgram}>
+                    </c-date-modal>
+                </div>
+            </template>
+
+            <template if:true={disableBtn}>
+                <div class="warningBanner">
+                    One or more prices need attention. Review the highlighted items before saving.
+                </div>
+            </template>
+
+            <template if:false={ornamental}>
+                <c-update-rate-price-c-v-mobile
+                    app-id={appId}
+                    oncancel={handleClose}
+                    onprice={badPrice}
+                    onupdate={handleSaved}>
+                </c-update-rate-price-c-v-mobile>
+            </template>
+
+            <template if:true={ornamental}>
+                <c-update-ornamental-rate-price
+                    app-id={appId}
+                    oncancel={handleClose}
+                    onprice={badPrice}
+                    onupdate={handleSaved}>
+                </c-update-ornamental-rate-price>
+            </template>
+
+            <div class="bottomBar">
+                <lightning-button
+                    label="Back"
+                    variant="neutral"
+                    onclick={handleClose}>
+                </lightning-button>
+
+                <lightning-button
+                    label={buttonText}
+                    variant="brand"
+                    disabled={disableBtn}
+                    onclick={handleNext}>
+                </lightning-button>
+            </div>
+        </div>
+    </template>
+
+    <template if:false={loaded}>
+        <div class="spinnerWrap">
+            <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+        </div>
+    </template>
+</template>

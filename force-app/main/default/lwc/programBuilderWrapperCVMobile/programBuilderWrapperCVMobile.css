@@ -1,0 +1,44 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.actionBar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.topBar {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bottomBar {
+    justify-content: center;
+    padding-bottom: 1rem;
+}
+
+.placeholderCard {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: #ffffff;
+}
+
+.sectionTitle {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .actionBar {
+        flex-direction: column;
+    }
+
+    .actionBar lightning-button {
+        width: 100%;
+    }
+}

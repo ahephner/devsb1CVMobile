@@ -1,0 +1,146 @@
+<template>
+    <template if:true={showOrder}>
+        <c-make-order
+            onclose={closeOrder}
+            apps={appList}
+            record-id={recordId}>
+        </c-make-order>
+    </template>
+
+    <template if:true={showCopyDate}>
+        <c-date-modal
+            selectedareaid={copyAreaId}
+            areas={areaOptions}
+            onclose={closeDatePicker}
+            onsavedate={copyProgram}>
+        </c-date-modal>
+    </template>
+
+    <lightning-card title="Applications">
+        <div class="mobileWrap">
+            <template if:false={loaded}>
+                <div class="spinnerWrap">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={loaded}>
+                <div class="mobileSummary">
+                    <p><strong>Program:</strong> {programName}</p>
+                    <p><strong>Customer:</strong> {customerName}</p>
+                    <p>
+                        <strong>Total Price:</strong>
+                        <lightning-formatted-number
+                            value={totalPrice}
+                            format-style="currency"
+                            currency-code="USD">
+                        </lightning-formatted-number>
+                    </p>
+                </div>
+
+                <div class="mobileSummary">
+                    <p>
+                        Apps with a <span class="shady">green background</span> were previously converted to opportunities.
+                    </p>
+                    <p class="slds-m-top_x-small">
+                        Apps with an <span class="warningText">orange background</span> contain products below floor.
+                    </p>
+                </div>
+
+                <div class="mobileFilters">
+                    <lightning-combobox
+                        name="mobileArea"
+                        label="Filter by Area"
+                        value={area}
+                        options={areaOptions}
+                        onchange={selectArea}>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        name="mobileProduct"
+                        label="Filter by Product"
+                        value={prodFilterValue}
+                        options={productList}
+                        onchange={filterProd}>
+                    </lightning-combobox>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Make Order"
+                        onclick={makeOrder}>
+                    </lightning-button>
+                </div>
+
+                <template if:true={hasApps}>
+                    <div class="mobileList">
+                        <template for:each={appList} for:item="app">
+                            <article key={app.Id} class={app.cardClass}>
+                                <div class="mobileCard">
+                                    <div class="mobileCardHeader">
+                                        <h3>{app.Name}</h3>
+                                    </div>
+
+                                    <div class="mobileCardBody">
+                                        <p><strong>Area:</strong> {app.Area_Name__c}</p>
+                                        <p><strong>Date:</strong> {app.Date__c}</p>
+                                        <p>
+                                            <strong>Total:</strong>
+                                            <lightning-formatted-number
+                                                value={app.Total_Price_ap__c}
+                                                format-style="currency"
+                                                currency-code="USD">
+                                            </lightning-formatted-number>
+                                        </p>
+
+                                        <template if:true={app.Converted__c}>
+                                            <p class="statusText shady">
+                                                Previously converted to opportunity
+                                            </p>
+                                        </template>
+
+                                        <template if:true={app.hasFloorViolation}>
+                                            <p class="statusText warningText">
+                                                Contains products below floor
+                                            </p>
+                                        </template>
+                                    </div>
+
+                                    <div class="mobileActions">
+                                        <lightning-button
+                                            label="Details"
+                                            data-id={app.Id}
+                                            data-area={app.Area__c}
+                                            onclick={handleDetailsClick}>
+                                        </lightning-button>
+
+                                        <lightning-button
+                                            label="Copy"
+                                            variant="neutral"
+                                            data-id={app.Id}
+                                            data-area={app.Area__c}
+                                            onclick={handleCopyClick}>
+                                        </lightning-button>
+
+                                        <lightning-button
+                                            label="Delete"
+                                            variant="destructive"
+                                            data-id={app.Id}
+                                            data-area={app.Area__c}
+                                            onclick={handleDeleteClick}>
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:false={hasApps}>
+                    <div class="emptyState">
+                        No applications found.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

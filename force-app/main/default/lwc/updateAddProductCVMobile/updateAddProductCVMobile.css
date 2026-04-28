@@ -1,0 +1,92 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.topSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.actionRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.resultsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.resultCard {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: #fff;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.productName {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.productMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: #5c5c5c;
+    font-size: 0.9rem;
+}
+
+.pricingGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.label {
+    display: block;
+    font-size: 0.8rem;
+    color: #5c5c5c;
+    margin-bottom: 0.2rem;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 1rem;
+    color: #5c5c5c;
+}
+
+.modeBar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cartCount {
+    font-size: 0.9rem;
+    color: #5c5c5c;
+}
+
+@media (max-width: 768px) {
+    .pricingGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .cardHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

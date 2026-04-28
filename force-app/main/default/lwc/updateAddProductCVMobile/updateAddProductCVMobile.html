@@ -1,0 +1,149 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="wrap">
+            <div class="topSection">
+                <div class="modeBar">
+                    <lightning-button-icon
+                        icon-name="utility:search"
+                        alternative-text="Search"
+                        title="Search"
+                        onclick={showSearch}>
+                    </lightning-button-icon>
+
+                    <lightning-button-icon
+                        icon-name="utility:cart"
+                        alternative-text="Selected Products"
+                        title="Selected Products"
+                        onclick={showCart}>
+                    </lightning-button-icon>
+
+                    <span class="cartCount">Selected: {cartCount}</span>
+                </div>
+
+                <template if:true={isSearchMode}>
+                    <lightning-input
+                        type="search"
+                        label="Search Products"
+                        placeholder="Search for products"
+                        onkeyup={handleKey}
+                        data-value="searchInput">
+                    </lightning-input>
+
+                    <div class="actionRow">
+                        <lightning-button
+                            variant="brand"
+                            label="Search"
+                            onclick={advancedSearch}>
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="neutral"
+                            label="View Historic"
+                            onclick={viewHistoric}>
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="neutral"
+                            label="Done"
+                            onclick={closeAdd}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <template if:true={isCartMode}>
+                    <div class="actionRow">
+                        <lightning-button
+                            variant="neutral"
+                            label="Back to Search"
+                            onclick={showSearch}>
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="neutral"
+                            label="Done"
+                            onclick={closeAdd}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={isSearchMode}>
+                <template if:true={viewSearch}>
+                    <template if:true={hasResults}>
+                        <div class="resultsGrid">
+                            <template for:each={prod} for:item="item">
+                                <article key={item.Id} class="resultCard">
+                                    <div class="cardHeader">
+                                        <div>
+                                            <div class="productName">{item.Name}</div>
+                                            <div class="productMeta">
+                                                <span>{item.Code}</span>
+                                                <span>{item.Product_Status__c}</span>
+                                            </div>
+                                        </div>
+
+                                        <lightning-button
+                                            variant={item.rowVariant}
+                                            label={item.rowLabel}
+                                            data-id={item.Id}
+                                            onclick={handleAddClick}>
+                                        </lightning-button>
+                                    </div>
+
+                                    <div class="pricingGrid">
+                                        <div>
+                                            <span class="label">Suggested Price</span>
+                                            <div>
+                                                <lightning-formatted-number
+                                                    value={item.Price}
+                                                    format-style="currency"
+                                                    currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <span class="label">Status</span>
+                                            <div>{item.Product_Status__c}</div>
+                                        </div>
+
+                                        <div>
+                                            <span class="label">Code</span>
+                                            <div>{item.Code}</div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:false={hasResults}>
+                        <div class="emptyState">
+                            Search to find products.
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={viewSearch}>
+                    <c-opp-historic
+                        onclose={handleHistoricData}
+                        onhisproduct={handleHistoricProducts}
+                        date={apdate}
+                        acc={accid}>
+                    </c-opp-historic>
+                </template>
+            </template>
+
+            <template if:true={isCartMode}>
+                <c-app-selected-prod-c-v
+                    selection={selection}
+                    onupdate={handleRemove}>
+                </c-app-selected-prod-c-v>
+            </template>
+        </div>
+    </template>
+</template>

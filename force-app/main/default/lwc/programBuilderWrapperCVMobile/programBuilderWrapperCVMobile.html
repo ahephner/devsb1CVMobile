@@ -1,0 +1,59 @@
+<template>
+    <div class="wrap">
+        <div class="actionBar topBar">
+            <lightning-button
+                label="New"
+                variant="brand"
+                onclick={handleNewClick}>
+            </lightning-button>
+
+            <template if:true={showBackButton}>
+                <lightning-button
+                    label="Back"
+                    variant="neutral"
+                    onclick={handleBack}>
+                </lightning-button>
+            </template>
+        </div>
+
+        <template if:true={isAppsView}>
+            <c-app-data-table-c-v-mobile
+                record-id={recordId}
+                ondetails={handleDetails}
+            ></c-app-data-table-c-v-mobile>
+        </template>
+
+        <template if:true={isUpdateView}>
+            <c-update-table-c-v-mobile
+                record-id={recordId}
+                app-id={selectedAppId}
+                area-id={selectedAreaId}
+                onclose={handleBackToApps}
+                onsaved={handleSaved}
+            ></c-update-table-c-v-mobile>
+        </template>
+
+        <template if:true={isAreasView}>
+            <div class="placeholderCard">
+                <h2 class="sectionTitle">Area Manager Mobile</h2>
+                <p>This is a placeholder for the future <strong>areaManagerCVMobile</strong> component.</p>
+            </div>
+        </template>
+
+        <div class="actionBar bottomBar">
+            <lightning-button
+                label="New"
+                variant="brand"
+                onclick={handleNewClick}>
+            </lightning-button>
+
+            <template if:true={isAppsView}>
+                <lightning-button
+                    label="Refresh"
+                    variant="neutral"
+                    onclick={handleRefreshApps}>
+                </lightning-button>
+            </template>
+        </div>
+    </div>
+</template>

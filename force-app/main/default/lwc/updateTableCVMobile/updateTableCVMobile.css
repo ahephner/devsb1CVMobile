@@ -1,0 +1,79 @@
+.wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.headerCard {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: #ffffff;
+}
+
+.headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.pageTitle {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.pageSubtitle {
+    margin-top: 0.25rem;
+    color: #5c5c5c;
+}
+
+.actionBar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.datePickerCard {
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    padding: 1rem;
+}
+
+.warningBanner {
+    padding: 0.75rem 1rem;
+    border: 1px solid #f1c232;
+    border-radius: 0.5rem;
+    background: #fff8e1;
+    color: #5f4b00;
+}
+
+.bottomBar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+}
+
+.spinnerWrap {
+    min-height: 14rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .actionBar,
+    .bottomBar {
+        flex-direction: column;
+    }
+
+    .actionBar lightning-button,
+    .bottomBar lightning-button {
+        width: 100%;
+    }
+}
